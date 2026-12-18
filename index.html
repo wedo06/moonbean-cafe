@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>moonbean — café & kitchen</title>
+<meta name="claude:search" content="Landing page for moonbean, a fictional café and kitchen. Scroll through an animated hero, an interactive 3D menu of dishes you can spin and add to a bag, an about paragraph and a table-booking form. Pastel Gen-Z aesthetic with Three.js food models, café website template.">
+<meta name="description" content="moonbean café &amp; kitchen — slow coffee, soft bakes and a menu worth photographing. Browse the full menu with prices, order ahead on WhatsApp or book a table.">
+<meta name="theme-color" content="#FBF4E9">
+<link rel="canonical" href="https://wedo06.github.io/moonbean-cafe/">
+<meta property="og:site_name" content="moonbean café &amp; kitchen"><meta property="og:type" content="website"><meta property="og:url" content="https://wedo06.github.io/moonbean-cafe/">
+<meta property="og:title" content="moonbean — café &amp; kitchen"><meta property="og:description" content="Slow coffee, loud flavors. Order ahead or book a table.">
+<meta property="og:image" content="https://wedo06.github.io/moonbean-cafe/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="moonbean café &amp; kitchen">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="moonbean — café &amp; kitchen"><meta name="twitter:description" content="Slow coffee, loud flavors. Order ahead or book a table."><meta name="twitter:image" content="https://wedo06.github.io/moonbean-cafe/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body class="is-loading">
+<a class="skip" href="#menu">skip to menu</a>
+<noscript><style>.loader,.curtain{display:none!important}body.is-loading{overflow:auto;height:auto}</style></noscript>
+
+<!-- SVG stickers -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="flower" viewBox="0 0 100 100"><path d="M50 0c8 14 18 20 30 12-4 14 2 24 16 28-12 8-14 18-8 30-14-2-22 4-26 18-6-12-16-16-28-10 4-14-2-24-14-30 14-4 20-14 16-28 4 2 8 2 14-20z" fill="currentColor"/><circle cx="50" cy="50" r="12" fill="var(--cream)"/></symbol>
+    <symbol id="star" viewBox="0 0 100 100"><path d="M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0z" fill="currentColor"/></symbol>
+    <symbol id="smile" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="currentColor"/><circle cx="34" cy="40" r="6" fill="var(--ink)"/><circle cx="66" cy="40" r="6" fill="var(--ink)"/><path d="M28 60c8 16 36 16 44 0" stroke="var(--ink)" stroke-width="6" fill="none" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="cursor" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<div class="loader" aria-hidden="true">
+  <div class="l-top"><span>moonbean café &amp; kitchen</span><span>est. 2026</span></div>
+  <div class="l-mid">
+    <svg class="cup" viewBox="0 0 200 200">
+      <defs><clipPath id="cupClip"><path d="M40 70H150V120a45 45 0 0 1-45 45H85a45 45 0 0 1-45-45Z"/></clipPath></defs>
+      <g class="steam"><path d="M72 58c-9-9 9-14 0-26"/><path d="M95 58c-9-9 9-14 0-26"/><path d="M118 58c-9-9 9-14 0-26"/></g>
+      <g clip-path="url(#cupClip)"><g class="liqg" transform="translate(0 172)"><path class="wave" d="M-50 0q12.5-8 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0V200H-50Z"/></g></g>
+      <path class="cup-line" d="M40 70H150V120a45 45 0 0 1-45 45H85a45 45 0 0 1-45-45Z"/>
+      <path class="cup-line" d="M150 85h8a18 18 0 0 1 0 36h-9"/>
+      <ellipse class="cup-line" cx="95" cy="172" rx="72" ry="7"/>
+    </svg>
+    <div class="l-word">moonbean</div>
+  </div>
+  <div class="l-bot"><span class="l-msg" id="lmsg">warming up the machine</span><div class="l-num"><span id="count">0</span><i>%</i></div></div>
+  <div class="l-bar"><i></i></div>
+</div>
+<div class="curtain" aria-hidden="true"><span id="curtainLabel"></span></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Your bag">
+  <div class="d-head"><h3>your bag</h3><button id="dClose" aria-label="Close bag">✕</button></div>
+  <ul class="d-list" id="dList"></ul>
+  <div class="d-empty" id="dEmpty">Nothing here yet.<br><em>go pick something yummy ✿</em></div>
+  <div class="d-foot">
+    <div class="d-total"><span>total</span><b id="dTotal"></b></div>
+    <div class="d-opts"><input id="dName" placeholder="your name (optional)" autocomplete="name"><select id="dType" aria-label="Order type"><option>pickup</option><option>dine-in</option></select></div>
+    <button class="btn btn-tang big-btn" id="dOrder">send order on WhatsApp ✿</button>
+    <small>Pay at the counter — no online payment needed.</small>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<header class="nav">
+  <a href="#home" class="logo" data-nav>moonbean<i>☾</i></a>
+  <nav class="links">
+    <a href="#menu" data-nav><span data-t="menu">menu</span></a>
+    <a href="#about" data-nav><span data-t="about">about</span></a>
+    <a href="#contact" data-nav><span data-t="contact">contact</span></a>
+  </nav>
+  <div class="nav-r">
+    <button class="bag" id="bag" aria-label="Your order"><span>bag</span><b id="bagN">0</b></button>
+    <a href="#contact" class="btn btn-ink mag" data-nav>reserve</a>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b3"></div>
+  <div class="grain"></div>
+  <div class="hero-bg"></div>
+  <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="ringp" d="M200 200m-170 0a170 170 0 1 1 340 0a170 170 0 1 1-340 0"/></defs><text><textPath href="#ringp">slow coffee ✿ soft bakes ✿ open daily ✿ slow coffee ✿ soft bakes ✿ open daily ✿</textPath></text></svg>
+
+
+  <h1 class="hero-title" aria-label="eat slow. feel loud.">
+    <span class="line" data-split>eat slow.</span>
+    <span class="line" data-split>feel <em>loud.</em></span>
+  </h1>
+
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+
+  <p class="hero-name" id="heroName" aria-live="polite"></p>
+
+  <div class="hero-foot">
+    <p class="hero-sub">Slow coffee, soft bakes, a menu worth photographing.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn btn-tang mag" data-nav>see the menu <span>↓</span></a>
+      <a href="#contact" class="btn btn-ghost mag" data-nav>book a table</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu" id="menu">
+  <div class="menu-head">
+    <p class="eyebrow rv">( the menu )</p>
+    <h2 class="big" data-split>pick your <em>poison.</em></h2>
+  </div>
+
+  <div class="stage-wrap">
+    <aside class="info" id="info" aria-live="polite">
+      <div class="pills"><span class="pill" id="iCat">bakes</span><span class="pill hot" id="iBadge"></span></div>
+      <h3 id="iName">Strawberry Cloud Donut</h3>
+      <p id="iDesc"></p>
+      <div class="tags" id="iTags"></div>
+      <div class="buy">
+        <span class="price" id="iPrice">$5.50</span>
+        <button class="btn btn-ink mag" id="add">add to bag +</button>
+      </div>
+    </aside>
+
+    <div class="stage" id="stage">
+      <div class="stage-word" id="word">DONUT</div>
+      <canvas id="menuCanvas" aria-label="Interactive 3D dish. Drag to rotate."></canvas>
+      <button class="arrow prev" id="prev" aria-label="Previous dish">←</button>
+      <button class="arrow next" id="next" aria-label="Next dish">→</button>
+      <div class="drag-hint">drag me ↻</div>
+      <div class="dots" id="dots" role="tablist" aria-label="Dishes"></div>
+      <div class="counter"><b id="cur">01</b> / <span id="tot">06</span></div>
+    </div>
+
+    <ol class="list" id="list"></ol>
+  </div>
+
+</section>
+
+<!-- ============ FULL MENU ============ -->
+<section class="fm" id="full-menu">
+  <div class="fm-head">
+    <p class="eyebrow rv">( the full menu )</p>
+    <h2 class="big" data-split>everything <em>we make.</em></h2>
+    <nav class="fm-tabs" id="fmTabs" aria-label="Menu categories"></nav>
+  </div>
+  <div class="fm-grid" id="fmGrid"></div>
+  <p class="fm-note rv">Prices in <span id="fmCur"></span>. Oat, soy or almond milk always free. Tell us about allergies, we'll look after you.</p>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <p class="eyebrow rv">( about us )</p>
+  <p class="manifesto" id="manifesto">moonbean is a tiny café for big feelings. We roast slow, bake early and plate pretty. No rush, no dress code, no bad vibes — just warm cups, soft music and food that makes you say “wait, what?” out loud.</p>
+
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="contact-top">
+    <p class="eyebrow rv" style="color:var(--butter)">( contact )</p>
+    <h2 class="big light" data-split>say <em>hi.</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="cinfo">
+      <div class="cblock rv"><small>find us</small><p id="cAddr"></p></div>
+      <div class="cblock rv"><small>talk to us</small><p><a id="cPhone" href="#"></a><br><a id="cMail" href="#"></a></p></div>
+      <div class="cblock rv"><small>hours <span class="open" id="openNow"></span></small>
+        <ul class="hours" id="hoursList"></ul></div>
+    </div>
+
+    <form class="cform rv" id="form" novalidate>
+      <div class="field"><input id="fName" required placeholder=" " autocomplete="name"><label for="fName">your name</label></div>
+      <div class="rsv" id="rsv">
+        <div class="field fixed"><input id="fDate" type="date"><label for="fDate">date</label></div>
+        <div class="field fixed"><input id="fTime" type="time" value="19:00"><label for="fTime">time</label></div>
+        <div class="field fixed"><select id="fGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select><label for="fGuests">guests</label></div>
+      </div>
+      <button class="btn btn-tang big-btn mag" type="submit">send on WhatsApp ✿</button>
+    </form>
+  </div>
+
+  <footer class="foot">
+    <div class="foot-word" aria-hidden="true">moonbean</div>
+    <div class="foot-row"><span>© 2026 moonbean café & kitchen</span><a href="#home" data-nav>back to top ↑</a></div>
+  </footer>
+</section>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="shapes.js"></script>
+<script src="scenes.js"></script>
+<script src="main.js"></script>
+<script>
+// fail-safe: if a CDN library is blocked or offline, never leave the visitor on the loader
+addEventListener('load', function () { setTimeout(function () {
+  if (window.gsap && window.ScrollTrigger) return;
+  document.body.classList.remove('is-loading');
+  ['.loader', '.curtain', '.cursor'].forEach(function (s) { var e = document.querySelector(s); e && e.remove(); });
+}, 4000); });
+</script>
+</body>
+</html>

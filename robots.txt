@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wedo06.github.io/moonbean-cafe/sitemap.xml
